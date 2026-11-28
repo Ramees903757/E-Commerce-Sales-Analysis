@@ -1,0 +1,115 @@
+table Measure
+	lineageTag: 68ff8de6-b9de-40ba-991c-eebc4d776924
+
+	measure Revenue = CALCULATE([Product_Quantity] * AVERAGE(Sales_Data_Ecommerce[price]), FILTER(Sales_Data_Ecommerce, Sales_Data_Ecommerce[event_type] = "Purchase") )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a1d00880-203a-4e10-840f-44b30e0ffc56
+
+	measure Potential_Revenue = ```
+			CALCULATE(SUM(Sales_Data_Ecommerce[price]), FILTER(Sales_Data_Ecommerce, OR(Sales_Data_Ecommerce[event_type] = "Cart", Sales_Data_Ecommerce[event_type] = "Purchase"))) 
+			```
+		lineageTag: 59d3dc34-c8e1-46bf-82b4-22932de7340c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Product_Quantity = DISTINCTCOUNT(Sales_Data_Ecommerce[product_id])
+		formatString: 0
+		lineageTag: 01b92f44-b034-4bca-8469-78d662ccdea6
+
+	measure Purchase = ```
+			CALCULATE(COUNTROWS(Sales_Data_Ecommerce),Sales_Data_Ecommerce[event_type] = "Purchase") 
+			```
+		formatString: 0
+		lineageTag: e2975c85-ab09-4de0-b728-9f3c64fb6d99
+
+	measure Unique_User = ```
+			DISTINCTCOUNT(Sales_Data_Ecommerce[user_id]) 
+			```
+		formatString: 0
+		lineageTag: fcad091a-7ec3-48cb-a870-98a0f596d72b
+
+	measure AOV = ```
+			DIVIDE([Revenue],[Purchase])  
+			```
+		lineageTag: de5599ee-2247-4269-a11a-81a12a8cdab0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure View = ```
+			CALCULATE(COUNTROWS(Sales_Data_Ecommerce), Sales_Data_Ecommerce[event_type] = "View") 
+			```
+		formatString: 0
+		lineageTag: 29e781f5-1bef-42e7-9b15-97c95fd37227
+
+	measure Cart = ```
+			CALCULATE(COUNTROWS(Sales_Data_Ecommerce), Sales_Data_Ecommerce[event_type] = "Cart") 
+			```
+		formatString: 0
+		lineageTag: e8e06567-45e2-46e0-920f-30687d217b8c
+
+	measure Sessions = DISTINCTCOUNT(Sales_Data_Ecommerce[user_session])
+		formatString: 0
+		lineageTag: 11842d66-9cae-4df9-8a22-f5a634c9fee0
+
+	measure 'Events Per Session' = ```
+			DIVIDE([Events], [Sessions]) 
+			```
+		lineageTag: b2f30433-04b1-441e-af54-da6ecc3ddf30
+
+	measure Events = ```
+			COUNTROWS(Sales_Data_Ecommerce) 
+			```
+		formatString: 0
+		lineageTag: 78cec96c-dc60-4c95-acf9-68843b9a5187
+
+	measure 'Avg Price' =
+			
+			AVERAGE(Sales_Data_Ecommerce[price])
+		lineageTag: 1e41aac1-16e9-476b-9b3e-95f8461875b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Min Price' =
+			
+			MIN(Sales_Data_Ecommerce[price])
+		lineageTag: 5404fb21-3545-40ed-8791-b4790ee55b1e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Max Price' =
+			
+			MAX(Sales_Data_Ecommerce[price])
+		lineageTag: 3d0e0de2-44a5-40e3-b0c0-bb97ce75b54a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Price Range' =
+			
+			[Max Price] - [Min Price]
+		lineageTag: 2b41e950-8d14-4a08-8c2c-63d3fc06386b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Product Count' =
+			
+			DISTINCTCOUNT(Sales_Data_Ecommerce[product_id])
+		formatString: 0
+		lineageTag: eca8320d-2bdc-4c9f-9d1c-591e07430db9
+
+	column Column
+		formatString: 0
+		lineageTag: 5c9fd048-11fe-404d-a121-0058691603a0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 02a68838287c48e2b37d6341d707977c
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

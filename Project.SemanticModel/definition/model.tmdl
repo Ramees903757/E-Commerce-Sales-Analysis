@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Sales_Data_Ecommerce","Promotion Dataset"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Sales_Data_Ecommerce
+ref table 'Promotion Dataset'
+ref table DateTableTemplate_dbc8896d-64b1-4ca1-b859-690ab783539e
+ref table LocalDateTable_4ede7a8e-5661-4907-87ce-648e9b1f902e
+ref table 'Choose X Axis'
+ref table LocalDateTable_f1210bcb-4bb7-4d1e-8ace-4600b0277532
+ref table Measure
+ref table 'Pricing Dimension'
+ref table Parameter
+
+ref cultureInfo en-US
+

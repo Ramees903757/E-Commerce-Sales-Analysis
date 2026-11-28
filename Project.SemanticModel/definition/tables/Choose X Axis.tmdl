@@ -1,0 +1,58 @@
+table 'Choose X Axis'
+	lineageTag: dc4521e8-43a2-4d63-ac8e-2c28b80c29a6
+
+	column 'Choose X Axis'
+		lineageTag: 328894bf-e6d6-48ca-a655-f82ee7293f97
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 630ea5dc-daff-43d4-8658-0899641e9ebe
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: ef6ef57c-80d1-401f-91c8-fe7ecc0e04d2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 1f72c12d-a45e-4e84-ab5b-3e78b56bf851
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Choose X Axis' = calculated
+		mode: import
+		source =
+				{
+				    ("Category", NAMEOF('Sales_Data_Ecommerce'[category]), 0, "X Axis"),
+				    ("Brand", NAMEOF('Sales_Data_Ecommerce'[brand]), 1, "X Axis"),
+				    ("Event_hour", NAMEOF('Sales_Data_Ecommerce'[event_hour]), 2, "X Axis"),
+				    ("Channel", NAMEOF('Sales_Data_Ecommerce'[Channel]), 3, "X Axis")
+				}
+
+	annotation PBI_Id = b2fdb9064c3343b2b35260cbfe3020a9
+

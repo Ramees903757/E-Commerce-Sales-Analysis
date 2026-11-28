@@ -1,0 +1,49 @@
+table Parameter
+	lineageTag: c2332d3f-9544-4888-bf0b-559f64de5d6b
+
+	column Parameter
+		lineageTag: 2bd00453-d6f9-41ae-a9a4-deea608651b4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 8556e08e-4dff-4872-b176-3a839c7aaf56
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 529f1b1d-083d-4ddb-869d-0f472bd0c313
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Avg Price", NAMEOF('Measure'[Avg Price]), 0),
+				    ("Min Price", NAMEOF('Measure'[Min Price]), 1),
+				    ("Max Price", NAMEOF('Measure'[Max Price]), 2)
+				}
+
+	annotation PBI_Id = fe4a9e1ffccb487a822afd1f47649089
+

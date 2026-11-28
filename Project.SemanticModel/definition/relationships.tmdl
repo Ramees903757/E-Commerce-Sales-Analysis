@@ -1,0 +1,14 @@
+relationship 4c749085-d675-47ba-a4ca-57b41f2479e7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Promotion Dataset'.Date
+	toColumn: LocalDateTable_4ede7a8e-5661-4907-87ce-648e9b1f902e.Date
+
+relationship 1deaaa3b-a938-8f0d-a9f2-ab160a18add8
+	fromColumn: Sales_Data_Ecommerce.product_id
+	toColumn: 'Promotion Dataset'.ProductId
+
+relationship 9af75bee-fc97-4cbf-83d8-5ad5d3534eab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sales_Data_Ecommerce.event_date
+	toColumn: LocalDateTable_f1210bcb-4bb7-4d1e-8ace-4600b0277532.Date
+

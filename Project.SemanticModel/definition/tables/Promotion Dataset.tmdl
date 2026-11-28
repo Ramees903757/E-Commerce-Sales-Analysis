@@ -1,0 +1,63 @@
+table 'Promotion Dataset'
+	lineageTag: 71049338-b8ce-43e8-a962-4ebd5ac01113
+
+	column 'Promotion Id'
+		dataType: string
+		lineageTag: 04ce0859-e026-415e-b8b3-b3da878185c9
+		summarizeBy: none
+		sourceColumn: Promotion Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 837abb94-86d2-4540-a6c1-bf0ca357ba0e
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 4c749085-d675-47ba-a4ca-57b41f2479e7
+			defaultHierarchy: LocalDateTable_4ede7a8e-5661-4907-87ce-648e9b1f902e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Discount
+		dataType: double
+		lineageTag: 70c298bb-5284-418b-81bf-4812b3967a24
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProductId
+		dataType: string
+		lineageTag: 4bb5c3d6-81cb-4944-935e-43090b35c72c
+		summarizeBy: none
+		sourceColumn: ProductId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Promotion Dataset' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\Vestano Files\Ramees\Vestano\New folder\Project\E-COM\Promotion.csv.xlsx"), null, true),
+				    #"Promotion Dataset_Sheet" = Source{[Item="Promotion Dataset",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Promotion Dataset_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Promotion Id", type text}, {"Date", type date}, {"Discount", type number}, {"ProductId", type text}}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Removed Blank Rows"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

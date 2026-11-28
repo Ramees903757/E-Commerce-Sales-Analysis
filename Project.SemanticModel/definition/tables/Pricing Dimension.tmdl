@@ -1,0 +1,50 @@
+table 'Pricing Dimension'
+	lineageTag: ea6311d0-220e-4387-ad20-fcdd186ec742
+
+	column 'Pricing Dimension'
+		lineageTag: 72f91a6d-9c5f-4660-a24d-7e0ddac21359
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Pricing Dimension Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Pricing Dimension Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pricing Dimension Fields'
+		isHidden
+		lineageTag: edbc8ddb-6b52-4321-a474-57a515011116
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Pricing Dimension Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pricing Dimension Order'
+		isHidden
+		formatString: 0
+		lineageTag: 87ff43c7-5cf4-43b0-ac74-52f982aad9a8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pricing Dimension' = calculated
+		mode: import
+		source =
+				{
+				    ("category", NAMEOF('Sales_Data_Ecommerce'[category]), 0),
+				    ("brand", NAMEOF('Sales_Data_Ecommerce'[brand]), 1),
+				    ("event_hour", NAMEOF('Sales_Data_Ecommerce'[event_hour]), 2),
+				    ("Channel", NAMEOF('Sales_Data_Ecommerce'[Channel]), 3)
+				}
+
+	annotation PBI_Id = eecf1fd4b7304d1393098af4c141c521
+

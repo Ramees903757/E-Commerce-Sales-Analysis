@@ -1,0 +1,298 @@
+table Sales_Data_Ecommerce
+	lineageTag: 81eb1775-ba8b-4f2a-8432-534436e7b2af
+
+	column user_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b90b6678-5b9f-4d6e-b898-0c02a271ce42
+		summarizeBy: sum
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_date
+		dataType: dateTime
+		formatString: dd-mm-yyyy
+		lineageTag: 595699d2-153e-4c4f-b1a3-ce962d997d87
+		summarizeBy: none
+		sourceColumn: event_date
+
+		variation Variation
+			isDefault
+			relationship: 9af75bee-fc97-4cbf-83d8-5ad5d3534eab
+			defaultHierarchy: LocalDateTable_f1210bcb-4bb7-4d1e-8ace-4600b0277532.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Day_of_Week
+		dataType: string
+		lineageTag: b01fa273-202c-4680-a5ef-266f638152ca
+		summarizeBy: none
+		sourceColumn: Day_of_Week
+		sortByColumn: 'Day of week'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: d29b1aa2-47da-45b9-8546-9e1c1591b782
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 1af1347c-850d-44d6-9c29-e80e603ac8ea
+		summarizeBy: none
+		sourceColumn: event_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column event_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: b8d14d3d-6cbf-4fd6-92dd-5d504c213004
+		summarizeBy: sum
+		sourceColumn: event_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_timezone
+		dataType: string
+		lineageTag: c8486dc3-882b-4850-b64a-83af8a3e1395
+		summarizeBy: none
+		sourceColumn: event_timezone
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: cba8682a-31d7-41a2-902f-24373f3a4f8a
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: f344fdbd-e665-4e11-926a-d0af591fc659
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cb2372ed-6cec-4f7b-b720-30ded4f392a4
+		summarizeBy: sum
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 9598b0bb-671f-491d-a8ab-0ddb7bd4a1a6
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category1
+		dataType: string
+		lineageTag: 70f2d811-59bf-41b9-a620-f7164daaaa85
+		summarizeBy: none
+		sourceColumn: sub_category1
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category2
+		dataType: string
+		lineageTag: c6dce212-1741-44d2-b0e8-37cc19862daf
+		summarizeBy: none
+		sourceColumn: sub_category2
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 13c30b41-8831-4bc9-bef6-db724d4f4464
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: double
+		lineageTag: c18ed72a-b4d1-4a5a-a04e-bde679c372cd
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column user_session
+		dataType: int64
+		formatString: 0
+		lineageTag: 3800a43f-142e-45a4-aac2-b715115f02ce
+		summarizeBy: sum
+		sourceColumn: user_session
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 121e9291-2435-4762-9f30-70b1812bcb94
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column User_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: b0d340ac-b074-4e61-8550-a7bdc1825934
+		summarizeBy: sum
+		sourceColumn: User_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Months = MONTH(Sales_Data_Ecommerce[event_date])
+		formatString: 0
+		lineageTag: 3b896ada-8093-4ec7-b366-6f25b8ed1b9c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of month'
+		dataType: double
+		lineageTag: 496e0ec3-3cca-41bb-8299-7c8b264c9100
+		summarizeBy: sum
+		sourceColumn: Week of month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Day of week'
+		dataType: double
+		lineageTag: 3dcaf2e7-566f-4edd-9947-0d9dd77cc793
+		summarizeBy: sum
+		sourceColumn: Day of week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Day
+		dataType: double
+		lineageTag: 702aa235-3fd0-41fc-96c3-11350b7babe0
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Day name'
+		dataType: string
+		lineageTag: 2d5776d5-e6fb-4647-b77d-6e210f0e85f7
+		summarizeBy: none
+		sourceColumn: Day name
+		sortByColumn: 'Day of week'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time of Day' =
+			
+			SWITCH(
+			    TRUE(),
+			    Sales_Data_Ecommerce[event_hour] >= 6 &&
+			    Sales_Data_Ecommerce[event_hour] < 12, "Morning",
+			
+			    Sales_Data_Ecommerce[event_hour] >= 12 &&
+			    Sales_Data_Ecommerce[event_hour] < 18, "Afternoon",
+			
+			    Sales_Data_Ecommerce[event_hour] >= 18 &&
+			    Sales_Data_Ecommerce[event_hour] < 24, "Evening",
+			
+			    Sales_Data_Ecommerce[event_hour] >= 0 &&
+			    Sales_Data_Ecommerce[event_hour] < 6, "Night"
+			)
+		lineageTag: d3cab1dd-c76a-4a86-80e7-c970815d8c49
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Sort' =
+			
+			SWITCH(
+			    Sales_Data_Ecommerce[Time of Day],
+			    "Morning", 1,
+			    "Afternoon", 2,
+			    "Evening", 3,
+			    "Night", 4
+			)
+		formatString: 0
+		lineageTag: cdfb6df1-6470-4cdc-b95f-6d544637539e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Type' =
+			
+			VAR DayNumber =
+			    WEEKDAY(
+			        Sales_Data_Ecommerce[event_date],
+			        2
+			    )
+			RETURN
+			    IF(
+			        DayNumber >= 6,
+			        "Weekend",
+			        "Weekday"
+			    )
+		lineageTag: da24f4e6-6206-4dbb-a939-26e6ac8d7d7d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales_Data_Ecommerce = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Vestano Files\Ramees\Vestano\New folder\Project\E-COM\Sales_Data_Ecommerce.csv"),[Delimiter=",", Columns=18, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"user_id", Int64.Type}, {"event_date", type text}, {"Day_of_Week", type text}, {"Channel", type text}, {"event_time", type time}, {"event_hour", Int64.Type}, {"event_timezone", type text}, {"event_type", type text}, {"product_id", type text}, {"category_id", Int64.Type}, {"category", type text}, {"sub_category1", type text}, {"sub_category2", type text}, {"brand", type text}, {"price", type number}, {"user_session", Int64.Type}, {"State", type text}, {"User_Score", Int64.Type}}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Blank Rows", each true),
+				  #"Changed column type with locale" = Table.TransformColumnTypes(#"Filtered Rows", {{"event_date", type date}}, "en-US"),
+				  #"Inserted month" = Table.AddColumn(#"Changed column type with locale", "Month", each Date.Month([event_date]), type nullable number),
+				  #"Inserted week of month" = Table.AddColumn(#"Inserted month", "Week of month", each Date.WeekOfMonth([event_date]), type nullable number),
+				  #"Inserted day of week" = Table.AddColumn(#"Inserted week of month", "Day of week", each Date.DayOfWeek([event_date]), type nullable number),
+				  #"Inserted day" = Table.AddColumn(#"Inserted day of week", "Day", each Date.Day([event_date]), type nullable number),
+				  #"Inserted day name" = Table.AddColumn(#"Inserted day", "Day name", each Date.DayOfWeekName([event_date]), type nullable text),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted day name",{"Month"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
