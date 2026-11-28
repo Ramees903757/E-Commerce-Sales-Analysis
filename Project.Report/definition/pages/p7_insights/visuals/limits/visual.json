@@ -1,0 +1,233 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "limits",
+  "position": {
+    "x": 860,
+    "y": 306,
+    "z": 6100,
+    "height": 236,
+    "width": 412,
+    "tabOrder": 6100
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "What the dashboard can and cannot prove",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#253147"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Data quality and analysis boundaries",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#667388"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#F28B38"
+                    }
+                  },
+                  {
+                    "value": "Browsing ≠ recorded search (no search_query field)",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#F28B38"
+                    }
+                  },
+                  {
+                    "value": "Promotion association ≠ causal lift",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#F28B38"
+                    }
+                  },
+                  {
+                    "value": "Price ≠ confirmed charged price",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#F28B38"
+                    }
+                  },
+                  {
+                    "value": "Event count ≠ order quantity (no order_id or quantity)",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "●  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#F28B38"
+                    }
+                  },
+                  {
+                    "value": "Sessions hold ~1 event, so rates are event-based",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E5ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

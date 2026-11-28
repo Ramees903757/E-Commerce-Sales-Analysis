@@ -1,0 +1,247 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "plan",
+  "position": {
+    "x": 212,
+    "y": 306,
+    "z": 6000,
+    "height": 236,
+    "width": 640,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Prioritized action plan",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#253147"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Owner + recommended action + measurable success metric · figures for Oct–Nov 2019",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#667388"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1 · High  ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#C85F63"
+                    }
+                  },
+                  {
+                    "value": "Fix 67 view-heavy, low-cart SKUs (start with the top 20 by views): price, images, stock, delivery fee.  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  },
+                  {
+                    "value": "Owner: Merchandising · KPI: view→cart 15.4% → 17%+",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#275B98"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2 · High  ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#C85F63"
+                    }
+                  },
+                  {
+                    "value": "Time campaigns to mornings (6–12h bring 43% of purchase value) and the Friday peak.  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  },
+                  {
+                    "value": "Owner: Marketing · KPI: purchase value per campaign hour",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#275B98"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3 · Medium  ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#F28B38"
+                    }
+                  },
+                  {
+                    "value": "A/B test promotions on matched SKUs before scaling discounts (+6.5 pp observed on 61 SKU-days, not causal).  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  },
+                  {
+                    "value": "Owner: Pricing · KPI: conversion vs control group",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#275B98"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4 · Medium  ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#F28B38"
+                    }
+                  },
+                  {
+                    "value": "Grow non-Electronics demand (13% of purchase value); Appliances, Computers, Furniture convert below average.  ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#253147"
+                    }
+                  },
+                  {
+                    "value": "Owner: Category management · KPI: non-Electronics share",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#275B98"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1E5ED'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

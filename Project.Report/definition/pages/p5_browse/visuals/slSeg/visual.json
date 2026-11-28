@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "slSeg",
+  "position": {
+    "x": 1155.7701269799711,
+    "y": 2.2063632282192005,
+    "z": 4300,
+    "height": 63.941353580311556,
+    "width": 115.81830082471527,
+    "tabOrder": 4300
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales_Data_Ecommerce"
+                    }
+                  },
+                  "Property": "User_Score"
+                }
+              },
+              "queryRef": "Sales_Data_Ecommerce.User_Score",
+              "nativeQueryRef": "User_Score",
+              "active": true,
+              "displayName": "Segment"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
