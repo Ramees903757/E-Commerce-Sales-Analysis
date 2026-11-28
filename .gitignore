@@ -1,0 +1,12 @@
+# Power BI local files (machine-specific settings and the data cache)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Licensed course material: do not publish (AnalytixLabs copyright)
+Datasets/
+docs/PowerBI Case Study.pdf
+
+# Windows / editor clutter
+Thumbs.db
+desktop.ini
+~$*
